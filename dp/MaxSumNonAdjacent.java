@@ -1,0 +1,30 @@
+package dp;
+
+public class MaxSumNonAdjacent {
+    public static void main(String[] args) {
+        Solution s = new Solution();
+        int[] nums = {3, 2, 5, 10, 7};
+        int res = s.nonAdjacent(nums);
+        System.out.println(res);
+    }
+}
+
+class Solution {
+    public int nonAdjacent(int[] nums) {
+        int n = nums.length;
+        if (n == 1) return nums[0];
+
+        int[] dp = new int[n];
+        dp[0] = nums[0];
+        dp[1] = Math.max(nums[0], nums[1]);
+
+        for (int i = 2; i < n; i++) {
+            int pick = nums[i] + dp[i - 2];
+            int notPick = dp[i - 1];
+            dp[i] = Math.max(pick, notPick);
+        }
+
+        return dp[n - 1];
+    }
+    
+}
