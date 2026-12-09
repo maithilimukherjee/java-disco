@@ -1,6 +1,8 @@
+package graphs;
+
 import java.util.*;
 
-class GraphTemplates {
+public class GraphTemplates {
 
     // 1. Build Adjacency List (0-indexed nodes: 0 to n - 1)
     public List<List<Integer>> buildGraph(int n, int[][] edges, boolean isDirected) {
